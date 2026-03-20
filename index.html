@@ -1,0 +1,221 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنا والسوشيال</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Cairo;
+  background:linear-gradient(135deg,#ff9ec4,#8fd3f4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.container{
+  background:#fff;
+  width:95%;
+  max-width:650px;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  text-align:center;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+  cursor:pointer;
+  background:linear-gradient(90deg,#ffb6e6,#a0e7ff);
+}
+.progress{
+  height:8px;
+  background:#eee;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:#ff6ec4;
+}
+.result{
+  padding:20px;
+  border-radius:15px;
+  color:#fff;
+}
+footer{
+  margin-top:20px;
+  font-size:13px;
+  color:#555;
+}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- صفحة الهبوط -->
+<div id="home">
+<h2>كنيسة مارجرجس كفر الدوار</h2>
+<p>أنا والسوشيال… بتصرف بنضج ولا بنفعل؟</p>
+<button onclick="startQuiz()">ابدأ الاختبار</button>
+</div>
+
+<!-- الكويز -->
+<div id="quiz" class="hidden">
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<h3 id="q"></h3>
+<div id="answers"></div>
+</div>
+
+<!-- النتيجة -->
+<div id="result" class="hidden"></div>
+
+<footer>خدام كنيسة مارجرجس كفر الدوار</footer>
+
+</div>
+
+<script>
+const questions=[
+
+{q:"1️⃣ أول ما تصحى…",a:[
+{text:"A) أفتح السوشيال فورًا",s:1},
+{text:"B) أقلب في الموبايل/أكلم حد",s:2},
+{text:"C) أبدأ بصلاة أو آية",s:3}]},
+
+{q:"2️⃣ حد زعلك بكلمة…",a:[
+{text:"A) أكتب ستوري أو بوست تلمّح عليه 😏",s:1},
+{text:"B) أحكي لصحابي وأفضفض",s:2},
+{text:"C) أهدى وأتكلم معاه بهدوء",s:3}]},
+
+{q:"3️⃣ قبل النوم…",a:[
+{text:"A) سكرول لحد ما أنام",s:1},
+{text:"B) مسلسل/فيلم أو شات",s:2},
+{text:"C) صلاة أو قعدة هادية مع ربنا",s:3}]},
+
+{q:"4️⃣ لما تزهق…",a:[
+{text:"A) ريلز لحد ما أفصل عن الواقع",s:1},
+{text:"B) أتكلم مع حد أو أتفرج على حاجة",s:2},
+{text:"C) أعمل حاجة مفيدة أو أقعد مع نفسي شوية",s:3}]},
+
+{q:"5️⃣ لو الموبايل بعيد عنك…",a:[
+{text:"A) أتوتر",s:1},
+{text:"B) أبص عليه كل شوية",s:2},
+{text:"C) عادي ومش فارق",s:3}]},
+
+{q:"6️⃣ لما تبقى متضايق جدًا…",a:[
+{text:"A) أفضل على السوشيال وأهرب",s:1},
+{text:"B) أخرج أو أكلم حد قريب",s:2},
+{text:"C) أصلي وأفهم أنا حاسس بإيه",s:3}]},
+
+{q:"7️⃣ سؤال صريح بقى 😅",a:[
+{text:"لو حد عملك seen ومردش…",s:0},
+{text:"A) أدخل أشوف آخر ظهور 17 مرة 👀",s:1},
+{text:"B) أسيبه شوية وأشغل نفسي",s:2},
+{text:"C) أسيبه خالص ومش أربط قيمتي برده",s:3}]},
+
+{q:"8️⃣ حد استفزك أونلاين…",a:[
+{text:"A) أرد عليه وأولع الدنيا 🔥",s:1},
+{text:"B) أتجاهل أو أعمل mute",s:2},
+{text:"C) أعدي الموضوع ومخليش حاجة تسرق سلامي",s:3}]},
+
+{q:"9️⃣ علاقتك بربنا في زحمة اليوم…",a:[
+{text:"A) بتروح خالص",s:1},
+{text:"B) بفتكره على خفيف",s:2},
+{text:"C) بحاول أرجعله حتى لو بدقيقة",s:3}]},
+
+{q:"🔟 بعد ما تقفل السوشيال…",a:[
+{text:"A) تحس إنك تايه أو متضايق",s:1},
+{text:"B) عادي مضيع وقت وخلاص",s:2},
+{text:"C) مرتاح أو واعي إنك كنت مسيطر",s:3}]},
+
+{q:"1️⃣1️⃣  تحكمك في وقتك ",a:[
+{text:"A) السوشيال بياخدني",s:1},
+{text:"B) بضيع وقت من غير ما أحس",s:2},
+{text:"C) أنا اللي بحدد",s:3}]},
+
+{q:"1️⃣2️⃣ آخر سؤال بضمير 😏 \n وقت الصلاة…",a:[
+{text:"A) بتتأجل بسبب الموبايل",s:1},
+{text:"B) بصلي بسرعة وخلاص",s:2},
+{text:"C) بديها وقت حقيقي",s:3}]}
+
+];
+
+let i=0,score=0;
+
+function startQuiz(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+load();
+}
+
+function load(){
+let q=questions[i];
+document.getElementById("q").innerText=q.q;
+let ans="";
+q.a.forEach(a=>{
+if(a.s!==0){
+ans+=`<button onclick="next(${a.s})">${a.text}</button>`;
+}else{
+ans+=`<p>${a.text}</p>`;
+}
+});
+document.getElementById("answers").innerHTML=ans;
+document.getElementById("bar").style.width=(i/questions.length*100)+"%";
+}
+
+function next(s){
+score+=s;
+i++;
+if(i<questions.length){load();}
+else{show();}
+}
+
+function show(){
+document.getElementById("quiz").classList.add("hidden");
+let res="";
+if(score<=19){
+res=`<div class="result" style="background:#ff6b81">
+<h3>🚩 "ردود أفعالك أسرع من وعيك"</h3>
+<p>بتتصرف على طول من غير ما تفكر:<br>• تلمّح<br>• ترد<br>• تهرب<br><br>💬 الحقيقة:<br>الموضوع مش سوشيال بس…<br>ده طريقة تعامل محتاجة تهدأ شوية</p>
+<h4>${score} / 36</h4></div>`;
+}
+else if(score<=27){
+res=`<div class="result" style="background:#feca57">
+<h3>🟡 "بين العقل والمود"</h3>
+<p>أوقات بتتصرف صح 👌<br>وأوقات المشاعر بتسحبك 😅<br><br>💬 أنت محتاج بس<br>تفصل ثانية قبل أي رد فعل</p>
+<h4>${score} / 36</h4></div>`;
+}
+else{
+res=`<div class="result" style="background:#1dd1a1">
+<h3>🟢 "هادئ… وبتفكر قبل ما تتصرف"</h3>
+<p>مش بتسيب أي موقف يستفزك بسهولة<br>وعندك وعي بنفسك وبعلاقتك بربنا<br><br>💬 وده يخليك:<br>• أهدى<br>• أوضح<br>• ومش سهل تتسحب لتضييع الوقت</p>
+<h4>${score} / 36</h4></div>`;
+}
+
+res+=`<button onclick="share()">مشاركة النتيجة</button>
+<button onclick="location.reload()">إعادة المحاولة</button>`;
+
+document.getElementById("result").innerHTML=res;
+document.getElementById("result").classList.remove("hidden");
+
+window.data={title:"نتيجتي",text:`جبت ${score} من 36`};
+}
+
+function share(){
+if(navigator.share){navigator.share(window.data);}
+else alert("المشاركة مش مدعومة");
+}
+</script>
+
+</body>
+</html>
